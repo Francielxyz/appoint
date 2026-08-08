@@ -1,0 +1,1 @@
+INSERT INTO tenants (name, hours_notice) VALUES ('Babearia LTDA', 24);

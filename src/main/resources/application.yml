@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: appoint
+  security:
+    user:
+      password: test
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:5432/${DB_NAME}?useTimezone=true&serverTimezone=America/Sao_Paulo
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
+jwt:
+  secret: ${JWT_SECRET})
+  access-token-validity-ms: 900000
+  refresh-token-validity-ms: 2592000000
